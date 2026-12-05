@@ -1,0 +1,18 @@
+@page
+@model wt_lab5_5razor_glebko.Pages.Products.DetailsModel
+
+<div class="container py-4">
+    <h1>Детали товара</h1>
+    @if (Model.Product != null)
+    {
+        <div class="card shadow">
+            <div class="card-body">
+                <h2>@Model.Product.Name</h2>
+                <p>Категория: @Model.Product.Category</p>
+                <p>Цена: @Model.Product.Price руб.</p>
+                <p>Наличие: @(Model.Product.IsAvailable ? "Да" : "Нет")</p>
+                <a asp-page="./Index" class="btn btn-secondary">Назад</a>
+            </div>
+        </div>
+    }
+</div>

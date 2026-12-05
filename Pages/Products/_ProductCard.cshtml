@@ -1,0 +1,18 @@
+@model wt_lab5_5razor_glebko.Models.Product
+
+<div class="card h-100 shadow-sm border-0">
+    <div class="card-body">
+        <span class="badge bg-secondary mb-2">ID: @Model.Id</span>
+        <h5 class="card-title">@Model.Name</h5>
+        <h6 class="card-subtitle mb-2 text-muted">@Model.Category</h6>
+        <p class="card-text fs-4 fw-bold text-primary">@Model.Price руб.</p>
+        
+        <!-- AJAX кнопка смены статуса -->
+        <button id="btn-status-@Model.Id" 
+                class="btn btn-sm @(Model.IsAvailable ? "btn-success" : "btn-danger")" 
+                onclick="toggleAvailability(@Model.Id)">
+            @(Model.IsAvailable ? "В наличии" : "Нет в наличии")
+        </button>
+        <a asp-page="/Products/Details" asp-route-id="@Model.Id" class="btn btn-sm btn-outline-primary mt-2">Подробнее</a>
+    </div>
+</div>
